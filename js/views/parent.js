@@ -167,9 +167,13 @@ export function viewParent() {
   const rate = h('input', { type: 'range', min: 0.5, max: 1.2, step: 0.05, value: p.settings.rate, 'aria-label': 'Speaking speed', onchange: e => { p.settings.rate = Number(e.target.value); save(); speak('beautiful'); } });
   const goalSel = h('select', { 'aria-label': 'Daily goal', onchange: e => { p.settings.dailyGoal = Number(e.target.value); save(); } },
     [30, 60, 100, 150].map(v => h('option', { value: v, selected: v === p.settings.dailyGoal ? true : null }, `${v} XP (${{ 30: 'light', 60: 'regular', 100: 'serious', 150: 'intense' }[v]})`)));
+  const nameInput = h('input', { type: 'text', maxlength: 20, value: p.name, 'aria-label': 'Player name' });
+  const saveName = () => { const name = nameInput.value.trim(); if (!name || name.length > 20) { nameInput.setCustomValidity('Enter a name of 1 to 20 characters.'); nameInput.reportValidity(); return; } nameInput.setCustomValidity(''); p.name = name; save(); rerender(); };
+  nameInput.addEventListener('change', saveName);
   const gradeSel = h('select', { 'aria-label': 'Grade', onchange: e => { p.settings.grade = Number(e.target.value); save(); rerender(); } },
     [0, ...GRADES].map(g => h('option', { value: g, selected: g === playerGrade(p) ? true : null }, gradeName(g))));
   main.append(h('section', { class: 'card stack' }, h('h3', {}, '⚙️ Settings'),
+    h('label', { class: 'field' }, 'Player name ', nameInput),
     toggle('Sound effects', p.settings.sound, v => { p.settings.sound = v; save(); }),
     h('label', { class: 'field' }, 'Daily goal ', goalSel),
     h('label', { class: 'field' }, 'Grade (math path and quests) ', gradeSel),

@@ -38,3 +38,11 @@ test('the loop check finds a loop through a third file', () => {
   assert.deepEqual(findLoop({ a: ['b'], b: ['c'], c: ['a'] }), ['a', 'b', 'c', 'a']);
   assert.equal(findLoop({ a: ['b', 'c'], b: ['c'], c: [] }), null);
 });
+
+
+test('grown-ups settings provide a validated editable player name', () => {
+  const src = readFileSync(new URL('../js/views/parent.js', import.meta.url), 'utf8');
+  assert.match(src, /maxlength: 20, value: p\.name/);
+  assert.match(src, /const name = nameInput\.value\.trim\(\)/);
+  assert.match(src, /p\.name = name; save\(\); rerender\(\)/);
+});

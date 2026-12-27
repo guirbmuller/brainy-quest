@@ -1300,6 +1300,14 @@ def t_shop_trophies_parent(f):
     f.check(re.match(r'brainy-quest-backup-\d{4}-\d{2}-\d{2}\.json$', d.suggested_filename), f'backup filename {d.suggested_filename}')
     data = json.loads(pathlib.Path(d.path()).read_text())
     f.check(data['profiles'][0]['name'] == 'Max', 'backup does not contain the player')
+    name_input = f.page.get_by_label('Player name')
+    name_input.fill('Avery')
+    name_input.press('Tab')
+    f.wait_text("Avery's progress")
+    f.goto('/')
+    f.check('Hi, Avery!' in f.text(), 'edited player name is not shown on home')
+    f.goto('/profiles')
+    f.check('Avery' in f.text(), 'edited player name is not shown in the player list')
 
 
 def t_two_tabs(f):
