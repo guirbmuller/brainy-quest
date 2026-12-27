@@ -1411,7 +1411,7 @@ def t_persistence_routes(f):
     f.check(cur_profile(f)['math']['skills']['basic-count']['attempts'] == 3, 'skill attempts not kept')
     for bad, want in [('/nope', '#/'), ('/math/play/practice/bogus', '#/math'), ('/math/play/zzz/add-2d-c', '#/math'),
                       ('/english/unit/zzz', '#/english'), ('/english/quiz/zzz/1', '#/english'), ('/spelling/practice/zzz', '#/spelling'),
-                      ('/spelling/words/zzz', '#/spelling'), ('/math/speed/add/999', '#/math/speed'), ('/english/review', '#/english')]:
+                      ('/spelling/words/zzz', '#/spelling'), ('/math/speed/add/999', '#/math/speed'), ('/english/review', '#/english'), ('/english/unit/%', '#/')]:
         f.page.goto(f.base + '#' + bad)
         try:
             f.page.wait_for_function('w => location.hash === w', arg=want, timeout=3000)

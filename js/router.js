@@ -21,7 +21,8 @@ export function render() {
   for (const r of routes) {
     const m = path.match(r.re);
     if (m) {
-      const params = Object.fromEntries(Object.entries(m.groups || {}).map(([k, v]) => [k, decodeURIComponent(v)]));
+      let params;
+      try { params = Object.fromEntries(Object.entries(m.groups || {}).map(([k, v]) => [k, decodeURIComponent(v)])); } catch { location.hash = '#/'; return; }
       cleanup = r.handler(params);
       return;
     }
