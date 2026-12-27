@@ -1832,6 +1832,8 @@ def t_word_sounds(f):
                     break
                 forward.click()
             f.check(all(w in said for w in words) and not re.search(bad, said), f'{unit}: Read aloud says {said!r}')
+            if unit == 'pt-plurals':
+                f.check(not re.search(r'catsEnds|benchesConsonant|🐝', said), f'{unit}: Read aloud joins list items or reads the guide face: {said!r}')
             f.check(f.page.locator('.wc-drop:not([aria-hidden])').count() == 0, f'{unit}: a dropped letter is read by screen readers')
     # Card 1 of every phonics and pattern unit: a screenshot to look at, no sideways scroll, every word inside the card.
     for unit in WORD_SOUNDS + PATTERNS:
