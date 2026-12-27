@@ -558,15 +558,19 @@ export function viewWords({ list: listId, tab = 'learn' }) {
 
 function drawHive(main, list, search) {
   const grid = h('div', { class: 'hive' });
+  const empty = h('p', { class: 'muted center empty-state', hidden: true });
   const draw = () => {
     const q = search.value.trim().toLowerCase();
-    grid.replaceChildren(...list.words.filter(w => !q || w.w.toLowerCase().includes(q)).map(w => {
+    const words = list.words.filter(w => !q || w.w.toLowerCase().includes(q));
+    empty.hidden = !q || words.length > 0;
+    if (!empty.hidden) empty.textContent = 'No words match. Clear your search or try another list.';
+    grid.replaceChildren(...words.map(w => {
       const st = cardStatus(cardOf(w.w));
       return h('button', { class: `hex ${st}`, onclick: () => showWord(w) }, w.w);
     }));
   };
   search.addEventListener('input', draw);
-  main.append(h('p', { class: 'small legend' }, h('span', { class: 'dot mastered' }), 'mastered ', h('span', { class: 'dot learning' }), 'learning ', h('span', { class: 'dot new' }), 'new'), grid);
+  main.append(h('p', { class: 'small legend' }, h('span', { class: 'dot mastered' }), 'mastered ', h('span', { class: 'dot learning' }), 'learning ', h('span', { class: 'dot new' }), 'new'), empty, grid);
   draw();
 }
 
@@ -633,7 +637,9 @@ function drawLearn(main, list, search) {
     queue.length = 0;
     rows.replaceChildren(...page.map((w, i) => row(w, i + 1)));
     pump();
-    count.textContent = `Showing ${page.length} of ${words.length} words. Tap 🔊 to hear a word or its meaning.`;
+    count.textContent = q && words.length === 0
+      ? 'No words match. Clear your search or try another list.'
+      : `Showing ${page.length} of ${words.length} words. Tap 🔊 to hear a word or its meaning.`;
     const left = words.length - page.length;
     more.textContent = `Show ${Math.min(LEARN_PAGE, left)} more ›`;
     more.style.display = left > 0 ? '' : 'none';
