@@ -967,6 +967,12 @@ def wrongly(w):
 def t_spelling(f):
     new_player(f, 'Ivy')
     f.goto('/spelling')
+    f.goto('/spelling/import', wait='textarea.text-area')
+    area = f.page.get_by_label('Words to import')
+    area.fill('comet | a bright object | The comet crossed the sky.')
+    f.check(area.get_attribute('aria-label') == 'Words to import', 'import textarea lost its accessible name after typing')
+    f.check('1 words found' in f.page.locator('main').inner_text(), 'import textarea no longer previews pasted words')
+    f.goto('/spelling')
     f.shot('home')
     cards = f.page.locator('.list-card')
     f.check(cards.count() >= 4, 'spelling list cards missing')

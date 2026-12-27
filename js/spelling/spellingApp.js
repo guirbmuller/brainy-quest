@@ -671,7 +671,7 @@ async function showWord(w) {
 export function viewImport() {
   const main = screen({ title: 'Import word list', back: '#/spelling' });
   const name = h('input', { class: 'text-input', placeholder: 'List name, e.g. School Bee - Level 1', 'aria-label': 'List name' });
-  const area = h('textarea', { class: 'text-area', rows: 12, placeholder: 'Paste words here. One word per line works best.\n\nOptional extras per line:\nword | definition | example sentence' });
+  const area = h('textarea', { class: 'text-area', rows: 12, placeholder: 'Paste words here. One word per line works best.\n\nOptional extras per line:\nword | definition | example sentence', 'aria-label': 'Words to import' });
   const file = h('input', { type: 'file', accept: '.txt,.csv,.tsv,text/plain', 'aria-label': 'Upload a text file' });
   const preview = h('p', { class: 'muted' }, '0 words found');
   const update = () => {
