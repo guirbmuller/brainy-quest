@@ -114,6 +114,8 @@ test('a Scratch quest is filled by Scratch Studio answers only', () => {
 test('Dress up quest: only for players with things to wear, counts items worn at once', () => {
   const days = Array.from({ length: 60 }, (_, d) => `2026-0${1 + Math.floor(d / 28)}-${String(1 + (d % 28)).padStart(2, '0')}`);
   assert.ok(days.every(d => !pickQuests(d, 'p1', 3).some(q => q.id === 'dress')), 'never picked with no gear');
+  assert.ok(days.every(d => !pickQuests(d, 'p1', 3, { gear: 5, worn: 3 }).some(q => q.id === 'dress')), 'never contradicts three items already worn');
+  for (const d of days) { const q = pickQuests(d, 'p1', 1, { gear: 5, worn: 2 }).find(x => x.id === 'dress'); if (q) assert.ok(q.goal > 2, 'goal asks for a new item when two are already worn'); }
   const day = days.find(d => pickQuests(d, 'p1', 3, { gear: DRESS_MIN_GEAR }).some(q => q.id === 'dress'));
   assert.ok(day, 'picked on some days once the player owns gear');
   const p = { id: 'p1', settings: { grade: 3 }, owned: ['gear:🧢', 'gear:🕶️', 'gear:🎈'], buddy: {}, progress: {} };

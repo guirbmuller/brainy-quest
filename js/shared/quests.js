@@ -29,16 +29,21 @@ const hash = s => [...s].reduce((h, c) => (Math.imul(h, 31) + c.codePointAt(0)) 
 // The same three quests all day for a player; at most one subject quest so any game can be played.
 // grade (1-8, 0 = not set) sizes the goals: younger players get the smallest goal, older ones the biggest.
 // gear (wearables owned) decides if Dress up can be picked: it needs something to wear.
-export function pickQuests(day, playerId, grade = 0, { gear = 0 } = {}) {
+export function pickQuests(day, playerId, grade = 0, { gear = 0, worn = 0 } = {}) {
   const rng = seeded(hash(`${day}:${playerId}`) || 1);
   const out = [];
   for (const q of shuffle(QUESTS, rng)) {
     if (out.length === 3) break;
     if (q.subject && out.some(o => questById(o.id).subject)) continue;
-    if (q.id === 'dress' && gear < DRESS_MIN_GEAR) continue;
+    if (q.id === 'dress' && (gear < DRESS_MIN_GEAR || worn >= 3)) continue;
     const r = Math.floor(rng() * q.goals.length);
     const last = q.goals.length - 1;
-    const i = !grade ? r : grade <= 2 ? 0 : grade <= 5 ? Math.min(1, last) : last;
+    let i = !grade ? r : grade <= 2 ? 0 : grade <= 5 ? Math.min(1, last) : last;
+    if (q.id === 'dress') {
+      const wornGoal = q.goals.findIndex(goal => goal > worn);
+      if (wornGoal < 0) continue;
+      i = Math.max(i, wornGoal);
+    }
     out.push({ id: q.id, goal: q.goals[i], progress: 0, done: false });
   }
   return out;
@@ -46,7 +51,7 @@ export function pickQuests(day, playerId, grade = 0, { gear = 0 } = {}) {
 
 // Today's quests, made fresh when the day changes.
 export function ensureQuests(p, day) {
-  if (p.quests?.day !== day) p.quests = { day, starsAt: totalStars(p), list: pickQuests(day, p.id || 'player', Number(p.settings?.grade) || 0, { gear: (p.owned || []).filter(x => x.startsWith('gear:')).length }), bonus: false, fresh: [] };
+  if (p.quests?.day !== day) p.quests = { day, starsAt: totalStars(p), list: pickQuests(day, p.id || 'player', Number(p.settings?.grade) || 0, { gear: (p.owned || []).filter(x => x.startsWith('gear:')).length, worn: Object.values(p.buddy?.wear || {}).filter(Boolean).length }), bonus: false, fresh: [] };
   p.quests.fresh ||= [];
   return p.quests;
 }
