@@ -2029,6 +2029,15 @@ def t_middle_math(f):
 def t_quests_stickers(f):
     """Daily quests on home, finishing all three in a session, stickers on the results card and in the book."""
     new_player(f, 'Ivy')
+    hrefs = f.page.evaluate("""async () => {
+      const { QUESTS } = await import('/js/shared/quests.js')
+      return QUESTS.map(q => q.href).filter(Boolean)
+    }""")
+    for href in hrefs:
+        f.page.evaluate('(href) => { location.hash = href }', href)
+        f.page.wait_for_timeout(150)
+        f.check(f.hash() == href, f'quest link {href} fell through to another route')
+        f.goto('/')
     f.check(f.page.locator('.quests .quest').count() == 3, 'home does not show 3 daily quests')
     f.shot('home-quests')
     today = f.page.evaluate("(() => { const x = new Date(); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; })()")

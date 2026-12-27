@@ -54,6 +54,33 @@ test('daily quests: stable per day, varied, and completed by events', () => {
   assert.ok(p.quests.list.every(q => !q.done), 'a new day brings new quests');
 });
 
+test('every quest has a completing event', () => {
+  for (const def of QUESTS) {
+    const p = player();
+    const q = { id: def.id, goal: def.goals[0], progress: 0, done: false };
+    p.quests = { day: 'D', starsAt: 0, list: [q], bonus: false, fresh: [] };
+    let event;
+    if (def.id === 'right' || def.subject) {
+      event = { type: 'session', subject: def.subject || 'math', correct: q.goal };
+    } else if (def.id === 'sessions') {
+      event = { type: 'session', subject: 'math', correct: 0 };
+    } else if (def.id === 'combo') {
+      event = { type: 'combo', combo: q.goal };
+    } else if (def.id === 'stars') {
+      p.math.skills.probe = { stars: 1 };
+      event = { type: 'stars' };
+    } else if (def.id === 'chest') {
+      event = { type: 'chest' };
+    } else if (def.id === 'dress') {
+      event = { type: 'dress', worn: q.goal };
+    }
+    assert.ok(event, `quest ${def.id} has no event case`);
+    const completions = Array.from({ length: def.id === 'sessions' ? q.goal : 1 }, () =>
+      questEvent(p, 'D', event).done.map(done => done.id)).flat();
+    assert.deepEqual(completions, [def.id], `${def.id} completes`);
+  }
+});
+
 test('quest goals follow the player grade', () => {
   const day = '2026-11-27';
   const small = pickQuests(day, 'p1', 1), big = pickQuests(day, 'p1', 8);
