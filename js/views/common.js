@@ -20,6 +20,7 @@ export function topbar({ title, back }) {
 }
 
 export function screen({ title, back = '#/', cls = '' }, ...children) {
+  document.title = title === 'Brainy Quest' ? title : `${title} - Brainy Quest`;
   const main = h('main', { class: `screen ${cls}` }, ...children);
   document.getElementById('app').replaceChildren(topbar({ title, back }), main);
   window.scrollTo(0, 0);

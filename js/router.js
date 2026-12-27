@@ -23,6 +23,8 @@ export function render() {
     if (m) {
       const params = Object.fromEntries(Object.entries(m.groups || {}).map(([k, v]) => [k, decodeURIComponent(v)]));
       cleanup = r.handler(params);
+      const heading = document.querySelector('#app .topbar-title');
+      if (heading?.textContent) document.title = heading.textContent.trim() === 'Brainy Quest' ? 'Brainy Quest' : `${heading.textContent.trim()} - Brainy Quest`;
       return;
     }
   }
