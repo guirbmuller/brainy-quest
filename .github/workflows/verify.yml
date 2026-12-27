@@ -1,0 +1,38 @@
+name: Independent regression tests
+on:
+  push:
+    branches: [checks/regressions]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Fetch the exact changes
+        run: |
+          git init -q
+          git fetch --no-tags --depth=2 https://github.com/guirbmuller/brainy-quest.git cd3447abe23253d097a5affaa6ec81f359b3d831 a3e2e5087f8d8e21e8149b7ee77f396b87fe2481 4562d5a07f9375b72fcb1438f360047a07343dd1 6de08a4f41241f5b60ad5f55bda97f458349cccb 3f8a6a381379e7c0ea446f965a39fdfbe44d8be8 9d2c246c7fc2461137c71a8e753b01f3eb81258d 056008a73dfa32587c6b09aea88f514866ae4d69 824df020d288096a9b0b1bb69c93a8b2d1955081 e2882840e53f5c08b8a23c4da028b30611f10a3f f51ad32727f9427832b0f1dfe93dc6f2badda936 5b907a388d3bc909932e7d18fe0e650cfaf83efd feb84ff296f53f95600a178a0a727271d715a379 88b8f0a295dccc042cfbc745aca33332722a4da6 11f5247159136170f8405a45dfd2f7dfbdac982b 19cf06b9b6a23975fbe2745cc8dc69db5aa7a97c
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Check each change on its own
+        shell: bash
+        run: |
+          failed=0
+          for pair in 1-cd3447abe23253d097a5affaa6ec81f359b3d831 2-a3e2e5087f8d8e21e8149b7ee77f396b87fe2481 3-4562d5a07f9375b72fcb1438f360047a07343dd1 4-6de08a4f41241f5b60ad5f55bda97f458349cccb 5-3f8a6a381379e7c0ea446f965a39fdfbe44d8be8 6-9d2c246c7fc2461137c71a8e753b01f3eb81258d 7-056008a73dfa32587c6b09aea88f514866ae4d69 8-824df020d288096a9b0b1bb69c93a8b2d1955081 9-e2882840e53f5c08b8a23c4da028b30611f10a3f 10-f51ad32727f9427832b0f1dfe93dc6f2badda936 11-5b907a388d3bc909932e7d18fe0e650cfaf83efd 12-feb84ff296f53f95600a178a0a727271d715a379 13-88b8f0a295dccc042cfbc745aca33332722a4da6 14-11f5247159136170f8405a45dfd2f7dfbdac982b 15-19cf06b9b6a23975fbe2745cc8dc69db5aa7a97c; do
+            i=$(echo "$pair" | cut -d- -f1)
+            sha=$(echo "$pair" | cut -d- -f2)
+            echo "::group::Change $i $sha"
+            git worktree add --quiet --detach "$RUNNER_TEMP/patch$i" "$sha"
+            pushd "$RUNNER_TEMP/patch$i"
+            git diff --check HEAD^ HEAD
+            node --test tests/*.test.mjs > "$RUNNER_TEMP/result$i" 2>&1 && pass=yes || { failed=1; pass=no; cat "$RUNNER_TEMP/result$i"; }
+            tail -n 11 "$RUNNER_TEMP/result$i"
+            node tools/content-review.mjs --fail-on-warn > "$RUNNER_TEMP/review$i" 2>&1 && review=yes || { failed=1; review=no; tail -60 "$RUNNER_TEMP/review$i"; }
+            echo "Change $i tests=$pass review=$review $(grep '^# pass' "$RUNNER_TEMP/result$i")" 
+            echo "::endgroup::"
+            popd
+          done
+          exit "$failed"
