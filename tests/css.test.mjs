@@ -32,3 +32,11 @@ test('the unstyled check catches a typo and skips built-at-run-time names', () =
   const src = { 'a.js': "h('div', { class: 'card crad' }); h('i', { class: `st-${s} big` }); el.classList.add('hook');" };
   assert.deepEqual(Object.keys(unstyledClasses('.card{} .big{}', src, "document.querySelector('.hook')")), ['crad']);
 });
+
+
+test('Learn words links expose a 40px minimum touch target', () => {
+  const css = readFileSync(new URL('../css/styles.css', import.meta.url), 'utf8');
+  const rule = css.match(/\.words-link\s*\{([^}]+)\}/)?.[1] || '';
+  assert.match(rule, /display:\s*inline-flex/);
+  assert.match(rule, /min-height:\s*40px/);
+});

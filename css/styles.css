@@ -492,7 +492,7 @@ section + section, .card + .card { margin-top: 1rem; }
 .small-pick button { min-width: 0; padding: 0.35rem 0.3rem; line-height: 1.2; }
 .list-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.2rem; }
 .list-actions .btn { padding: 0.55rem 0.4rem; font-size: 0.95rem; text-align: center; justify-content: center; white-space: nowrap; }
-.words-link { color: var(--muted); font-weight: 700; }
+.words-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0.35rem 0.55rem; color: var(--muted); font-weight: 700; }
 .small-pick .tier-stars { font-size: 0.9rem; }
 .list-emoji { font-size: 2.4rem; }
 .meter { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--bg2); }
