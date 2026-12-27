@@ -3,10 +3,56 @@
 // Reads the create-only `reports` collection (see firestore.rules) with the Firestore REST API, so no packages are needed.
 //   node tools/reports.mjs --project my-firebase-project --token "$(gcloud auth print-access-token)"
 //   node tools/reports.mjs --emulator            # the local Firestore emulator (project demo-bq), as in tools/sync-check.sh
-// Options: --json (print the groups as JSON), --since YYYY-MM-DD (only reports from that day on)
+// Options: --json (print groups as JSON), --since YYYY-MM-DD, --file (show source lines for meanings and sentences)
 // Each line: how many families flagged the word, the word, its list, first and last day, then its current meaning and
 // sentence from the app, so the fix can be made in js/spelling/ right away.
 import { BUILTIN_LISTS, loadMeanings } from '../js/spelling/words.js';
+import { readFile } from 'node:fs/promises';
+
+const SPELLING_DIR = new URL('../js/spelling/', import.meta.url);
+const SPELLING_FILES = {
+  'woc24-one-study': ['wocMeanings.js', 'wocSentences.js'],
+  'woc24-two-study': ['wocMeanings.js', 'wocSentences.js'],
+  'woc24-three-study': ['wocMeanings.js', 'wocSentences.js'],
+  'woc24-one-champions': ['champOne.js', 'champOneSentences.js'],
+  'woc24-two-champions': ['champTwo.js', 'champTwoSentences.js'],
+  'woc24-three-champions': ['champThree.js', 'champThreeSentences.js'],
+};
+
+const jsStringForms = value => [
+  value,
+  `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`,
+  JSON.stringify(value),
+];
+
+const sourceFiles = list => list.startsWith('starter-') ? ['words.js'] : (SPELLING_FILES[list] || []);
+
+async function sourceLocation(file, word) {
+  const text = await readFile(new URL(file, SPELLING_DIR), 'utf8');
+  const forms = jsStringForms(word);
+  const lines = text.split(/\r?\n/);
+  const line = lines.findIndex(raw => {
+    const value = raw.trimStart();
+    return file === 'words.js'
+      ? forms.some(form => value.startsWith(`[${form},`))
+      : forms.some(form => value.startsWith(`${form}:`));
+  });
+  return line < 0 ? null : { file: `js/spelling/${file}`, line: line + 1 };
+}
+
+export async function findSourceLocations(list, word) {
+  const files = sourceFiles(list);
+  const locations = await Promise.all(files.map(async file => [file, await sourceLocation(file, word)]));
+  const found = Object.fromEntries(locations);
+  const meaningFile = files[0];
+  const sentenceFile = files.length === 1 ? files[0] : files[1];
+  return {
+    meaning: found[meaningFile] || null,
+    sentence: found[sentenceFile] || null,
+  };
+}
+
+const showSource = source => source ? `${source.file}:${source.line}` : 'not found in local sources';
 
 const args = process.argv.slice(2);
 const opt = name => {
@@ -51,8 +97,9 @@ async function main() {
   const project = emulator ? (opt('project') || 'demo-bq') : opt('project');
   const token = emulator ? 'owner' : opt('token');
   const since = opt('since');
+  const files = !!opt('file');
   if (!project || !token) {
-    console.error('Usage: node tools/reports.mjs --project <firebase project id> --token "$(gcloud auth print-access-token)"\n       node tools/reports.mjs --emulator');
+    console.error('Usage: node tools/reports.mjs --project <firebase project id> --token "$(gcloud auth print-access-token)" [--file]\n       node tools/reports.mjs --emulator [--file]');
     process.exit(2);
   }
   const base = emulator ? 'http://127.0.0.1:8080/v1' : 'https://firestore.googleapis.com/v1';
@@ -71,6 +118,11 @@ async function main() {
     console.log(`${String(g.count).padStart(3)}×  ${g.w}  (${g.listName}, ${g.first === g.last ? g.first : `${g.first} to ${g.last}`})`);
     if (g.def) console.log(`      meaning:  ${g.def}`);
     if (g.sent) console.log(`      sentence: ${g.sent}`);
+    if (files) {
+      const sources = await findSourceLocations(g.list, g.w);
+      console.log(`      meaning source: ${showSource(sources.meaning)}`);
+      console.log(`      sentence source: ${showSource(sources.sentence)}`);
+    }
   }
 }
 
