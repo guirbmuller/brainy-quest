@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STAGES, GEAR, SLOTS, gearId, gearSlot, toggleWear, wearItem, takeAllOff, wornList, isWorn, OUTFITS, sameOutfit, saveOutfit, wearOutfit, forgetOutfit, buddyFood, stageFor, stageProgress, mood, reaction, ensureBuddy, LINES, DEFAULT_NAME } from '../js/shared/buddy.js';
+import { readFileSync } from 'node:fs';
 import { rollChest, ODDS } from '../js/shared/chest.js';
 import { seeded } from '../js/shared/util.js';
 
@@ -149,4 +150,10 @@ test('outfits: save up to 3 looks, wear one with a tap, forget one', () => {
   forgetOutfit(b, 0);
   assert.equal(wearOutfit(b, 0, owned), false, 'a forgotten outfit cannot be worn');
   assert.deepEqual(wornList(b), ['👑', '🎈']);
+});
+
+
+test('home buddy growth bar has an accessible name in both growth states', () => {
+  const src = readFileSync(new URL('../js/views/buddy.js', import.meta.url), 'utf8');
+  assert.match(src, /role: 'progressbar',[^}]*'aria-label': pr\.next \? 'Buddy growth progress' : 'Buddy is fully grown'/);
 });

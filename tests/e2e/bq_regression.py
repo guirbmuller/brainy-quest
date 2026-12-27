@@ -1439,6 +1439,8 @@ def shop_item(f, icon):
 
 def t_buddy_gear_chest(f):
     new_player(f, 'Pia', '🐸')
+    bars = f.page.get_by_role('progressbar')
+    f.check(bars.count() >= 1 and all(x.get_attribute('aria-label') for x in bars.all()), 'home growth progressbar has no accessible name')
     if not buddy_app(f):
         raise Skip('app has no buddy feature (js/shared/buddy.js)')
     hero = f.page.locator('.hero')

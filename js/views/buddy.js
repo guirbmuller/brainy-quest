@@ -34,7 +34,7 @@ export function buddyStrip(p, onRename) {
       h('button', { class: 'buddy-name', title: 'Rename your buddy', onclick: () => renameBuddy(onRename) }, b.name, h('span', { class: 'pen', 'aria-hidden': 'true' }, '✏️')),
       h('span', { class: `mood-chip ${happy ? 'happy' : 'hungry'}` }, happy ? '😊 Happy and full' : '😋 Hungry')),
     h('div', { class: 'buddy-grow' },
-      h('div', { class: 'buddy-bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': pr.need || 1, 'aria-valuenow': pr.next ? pr.into : 1 },
+      h('div', { class: 'buddy-bar', role: 'progressbar', 'aria-label': pr.next ? 'Buddy growth progress' : 'Buddy is fully grown', 'aria-valuemin': 0, 'aria-valuemax': pr.need || 1, 'aria-valuenow': pr.next ? pr.into : 1 },
         h('div', { class: 'buddy-fill', style: { width: `${Math.round(pr.pct * 100)}%` } })),
       h('small', { class: 'muted' }, pr.next ? `🍎 ${pr.left} more to grow into a ${pr.next.name}` : `🌟 ${b.name} is a Legend!`)),
     h('p', { class: 'small muted buddy-tip' }, happy
