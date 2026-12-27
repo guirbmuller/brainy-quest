@@ -2,6 +2,8 @@
 import { SKILLS } from '../math/skills.js';
 import { ENGLISH_UNITS } from '../english/content.js';
 import { MASTERED_BOX } from './mastery.js';
+import { LESSON_IDS } from '../lessons/ids.js';
+const fingerStars = p => Object.values(p.math?.finger || {}).reduce((n, x) => n + (Number(x) || 0), 0);
 
 const mathStars = p => Object.values(p.math.skills).reduce((s, r) => s + (r.stars || 0), 0);
 const skillStars = (p, id) => p.math.skills[id]?.stars || 0;
@@ -24,6 +26,9 @@ const C = (id, emoji, title, desc, count, goal, coins = 20, unit = null) => ({ i
 export const ACHIEVEMENTS = [
   A('first-steps', '👣', 'First Steps', 'Finish your first session', p => p.stats.sessions >= 1, 10),
   A('explorer', '🧭', 'Explorer', 'Play Math, English and Spelling', p => p.stats.mathSessions > 0 && p.stats.englishSessions > 0 && p.stats.spellingSessions > 0),
+  ...LESSON_IDS.flatMap(id => [C(`${id}-first`, '🌱', `${id[0].toUpperCase()}${id.slice(1)} Starter`, `Finish a ${id} lesson`, p => p.stats[`${id}Sessions`] || 0, 1, 10), C(`${id}-fan`, '🏆', `${id[0].toUpperCase()}${id.slice(1)} Fan`, `Finish 10 ${id} lessons`, p => p.stats[`${id}Sessions`] || 0, 10, 50)]),
+  C('finger-10', '🖐️', 'Finger Math Friend', 'Earn 10 Finger Math stars', fingerStars, 10, 20, ['Finger Math star', 'Finger Math stars']),
+  C('finger-30', '🖐️', 'Finger Math Champion', 'Earn 30 Finger Math stars', fingerStars, 30, 60, ['Finger Math star', 'Finger Math stars']),
   A('perfect', '💎', 'Flawless', 'Get every answer right in a session', p => p.stats.perfectSessions >= 1),
   C('perfect-10', '👑', 'Perfection Pro', 'Have 10 perfect sessions', p => p.stats.perfectSessions || 0, 10, 50, ['perfect session', 'perfect sessions']),
   A('combo-10', '🔥', 'On Fire', '10 right answers in a row', p => p.stats.bestCombo >= 10),

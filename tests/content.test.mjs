@@ -507,3 +507,17 @@ test('every lesson unit has at least one tip or trick for the guide to say', asy
     assert.ok(u.lessons.some(l => /class="tip"/.test(l.body)), `${subj.id}/${u.id} has no tip`);
   }
 });
+
+
+test('lesson subject and Finger Math trophies track legacy profiles safely', async () => {
+  const { ACHIEVEMENTS } = await import('../js/shared/achievements.js');
+  const trophy = id => ACHIEVEMENTS.find(a => a.id === id);
+  const old = { stats: {}, math: { skills: {} } };
+  assert.deepEqual(trophy('science-first').progress(old), [0, 1]);
+  assert.equal(trophy('science-first').test(old), false);
+  old.stats.scienceSessions = 1;
+  assert.equal(trophy('science-first').test(old), true);
+  assert.deepEqual(trophy('finger-10').progress(old), [0, 10]);
+  old.math.finger = { a: 3, b: 7 };
+  assert.equal(trophy('finger-10').test(old), true);
+});
