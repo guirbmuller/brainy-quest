@@ -85,7 +85,7 @@ export const ENGLISH_UNITS = [
     { t: 'tap', q: 'Tap the naming word.', s: 'The frog jumps.', a: ['frog'], e: 'Frog names the animal in the sentence. Jumps is what the frog does.' },
     { t: 'tap', q: 'Tap the two naming words.', s: 'The boy kicks the ball.', a: ['boy', 'ball'], e: 'Boy is a person and ball is a thing.' },
     { t: 'mc', q: 'In "Mom cooks dinner," what is the doing word?', c: ['Mom', 'cooks', 'dinner'], a: 'cooks', e: 'The doing word is the action. Cooking is what Mom does, so cooks is the doing word.' },
-    { t: 'fill', q: 'Write a doing word.', s: 'Fish can ___ in the water.', a: ['swim'], e: 'A doing word is an action. Swimming is what fish do in water: Fish can swim.' },
+    { t: 'fill', q: 'Write a doing word.', s: 'Fish can ___ in the water.', a: ['swim', 'jump', 'dive', 'play'], e: 'A doing word is an action. Fish can swim, jump, dive or play in the water.' },
   ]),
   U('one-many', 'basics', 'One or More?', '🍎', [
     L('Adding -s', `<p>When there is <b>more than one</b>, we usually add <b>-s</b>.</p><p><i>one cat → two cats</i><br><i>one book → three books</i></p>`),
@@ -829,7 +829,7 @@ export const ENGLISH_UNITS = [
     { t: 'mc', q: 'Which sentence is complex?', c: ['We waited inside until the rain stopped.', 'We waited inside, and the rain stopped.', 'We waited inside all day.', 'The rain stopped.'], a: 'We waited inside until the rain stopped.', e: 'Until the rain stopped is a dependent clause.' },
     { t: 'tap', q: 'Tap the word that joins the two independent clauses.', s: 'The trail was muddy, yet we kept hiking.', a: ['yet'], e: 'Yet is a FANBOYS word, so this is a compound sentence.' },
     { t: 'tap', q: 'Tap the word that begins the dependent clause.', s: 'Leo smiled when he saw the puppy.', a: ['when'], e: 'When he saw the puppy cannot stand alone, so the sentence is complex.' },
-    { t: 'fill', q: 'Add a FANBOYS word to make a compound sentence.', s: 'The milk was sour, ___ we threw it out.', a: ['so'], e: 'So shows the result: the milk was sour, so we threw it out.' },
+    { t: 'fill', q: 'Add a FANBOYS word to make a compound sentence.', s: 'The milk was sour, ___ we threw it out.', a: ['so', 'and'], e: 'So shows the result; and also joins the two complete ideas correctly.' },
     { t: 'mc', q: 'How many independent clauses does a compound sentence have?', c: ['at least two', 'exactly one', 'none', 'one, plus a phrase'], a: 'at least two', e: 'Compound means made of two or more parts that could each stand alone.' },
     { t: 'mc', q: 'Best way to combine "It rained. We stayed home."?', c: ['Because it rained, we stayed home.', 'Because it rained we, stayed home.', 'It rained we stayed home.', 'It rained, we stayed home.'], a: 'Because it rained, we stayed home.', e: 'Dependent clause, comma, independent clause. The last two choices are run-ons.' },
   ]),

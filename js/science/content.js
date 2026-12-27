@@ -66,7 +66,7 @@ export const SCIENCE_UNITS = [
     { t: 'mc', q: 'Dry ice turns straight from a solid into a gas. What is this called?', c: ['sublimation', 'condensation', 'melting', 'freezing'], a: 'sublimation', e: 'Sublimation skips the liquid state.' },
     { t: 'mc', q: 'Which of these is NOT matter?', c: ['light', 'air', 'water', 'a rock'], a: 'light', e: 'Light is energy. It has no mass and does not take up space.' },
     { t: 'mc', q: 'What happens to particles when you heat them?', c: ['they move faster', 'they move slower', 'they stop moving', 'they get smaller'], a: 'they move faster', e: 'Heat gives particles more energy, so they move faster.' },
-    { t: 'fill', q: 'Fill in the missing word.', s: 'When ice turns into water, it is ___.', a: ['melting'], e: 'Melting turns a solid into a liquid.' },
+    { t: 'fill', q: 'Fill in the missing word.', s: 'When ice turns into water, it is ___.', a: ['melting', 'melted'], e: 'Melting turns a solid into a liquid.' },
     { t: 'tap', q: 'Tap the two things that are gases.', s: 'The balloon was full of helium and the kettle puffed out steam.', a: ['helium', 'steam'], e: 'Helium and steam (water vapor) are gases.' },
     { t: 'fill', q: 'Fill in the missing word.', s: 'Lightning and stars are made of ___, the fourth state of matter.', a: ['plasma'], e: 'Plasma is a super hot gas whose particles carry electric charge.' },
   ]),
@@ -271,7 +271,7 @@ export const SCIENCE_UNITS = [
     { t: 'mc', q: 'A plant is kept in a dark closet for weeks. What will happen?', c: ['it cannot make food and will weaken', 'it will grow faster and taller', 'it will turn a bright green color', 'nothing will change at all'], a: 'it cannot make food and will weaken', e: 'Without light, photosynthesis stops.' },
     { t: 'fill', q: 'Fill in the missing word.', s: 'Tiny holes in leaves that let gases in and out are called ___.', a: ['stomata', 'stomates'], e: 'Carbon dioxide goes in and oxygen goes out through the stomata.' },
     { t: 'tap', q: 'Tap the gas that plants give off.', s: 'Plants take in carbon dioxide and release oxygen.', a: ['oxygen'], e: 'Oxygen is the gas plants give off.' },
-    { t: 'fill', q: 'Fill in the missing word.', s: 'When a seed starts to sprout, we call it ___.', a: ['germination'], e: 'Seeds need water, air and warmth to germinate.' },
+    { t: 'fill', q: 'Fill in the missing word.', s: 'When a seed starts to sprout, we call it ___.', a: ['germination', 'germinating'], e: 'Seeds need water, air and warmth to germinate.' },
   ]),
   U('genetics', 'life', 'Genes, Adaptation & Evolution', '🦒', [
     L('DNA and genes', `<p>Inside each cell's nucleus is <b>DNA</b>, a long molecule shaped like a twisted ladder (a <b>double helix</b>).</p><ul><li>DNA is coiled into <b>chromosomes</b>. Humans have <b>46</b> (23 pairs).</li><li>A <b>gene</b> is a piece of DNA with instructions for a <b>trait</b>, like eye color.</li></ul><p><b>Heredity</b>: traits pass from parents to children. You get half your chromosomes from each parent.</p>`),

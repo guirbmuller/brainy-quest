@@ -507,3 +507,19 @@ test('every lesson unit has at least one tip or trick for the guide to say', asy
     assert.ok(u.lessons.some(l => /class="tip"/.test(l.body)), `${subj.id}/${u.id} has no tip`);
   }
 });
+
+
+test('science fill answers accept both sensible tense forms', async () => {
+  const { SCIENCE_UNITS } = await import('../js/science/content.js');
+  const fills = SCIENCE_UNITS.flatMap(u => u.questions).filter(q => q.t === 'fill');
+  const ice = fills.find(q => q.s?.includes('When ice turns into water'));
+  const seed = fills.find(q => q.s?.includes('When a seed starts to sprout'));
+  assert.ok(ice.a.includes('melting') && ice.a.includes('melted'));
+  assert.ok(seed.a.includes('germination') && seed.a.includes('germinating'));
+  const { ENGLISH_UNITS } = await import('../js/english/content.js');
+  const englishFills = ENGLISH_UNITS.flatMap(u => u.questions).filter(q => q.t === 'fill');
+  const fish = englishFills.find(q => q.s === 'Fish can ___ in the water.');
+  const milk = englishFills.find(q => q.s === 'The milk was sour, ___ we threw it out.');
+  assert.ok(['swim', 'jump', 'dive', 'play'].every(x => fish.a.includes(x)));
+  assert.ok(milk.a.includes('so') && milk.a.includes('and'));
+});
