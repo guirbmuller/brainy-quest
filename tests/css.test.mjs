@@ -32,3 +32,11 @@ test('the unstyled check catches a typo and skips built-at-run-time names', () =
   const src = { 'a.js': "h('div', { class: 'card crad' }); h('i', { class: `st-${s} big` }); el.classList.add('hook');" };
   assert.deepEqual(Object.keys(unstyledClasses('.card{} .big{}', src, "document.querySelector('.hook')")), ['crad']);
 });
+
+
+test('Restore backup file input remains keyboard focusable with visible focus styling', () => {
+  const css = readFileSync(new URL('../css/styles.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /\.file-btn input\s*\{[^}]*display:\s*none/s);
+  assert.match(css, /\.file-btn input\s*\{[^}]*clip:\s*rect/s);
+  assert.match(css, /\.file-btn:focus-within\s*\{[^}]*outline:/s);
+});

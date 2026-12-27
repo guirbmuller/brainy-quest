@@ -559,7 +559,9 @@ td .stars { font-size: 0.95rem; }
 .toggle { display: flex; gap: 0.6rem; align-items: center; }
 .toggle input { width: 1.3rem; height: 1.3rem; accent-color: var(--brand); }
 .field { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; }
-.file-btn input { display: none; }
+.file-btn { position: relative; cursor: pointer; }
+.file-btn input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.file-btn:focus-within { outline: 3px solid var(--brand); outline-offset: 3px; }
 
 /* ---------- Buddy pet ---------- */
 /* The buddy box is 1.25em of --bs; the pet inside scales with its stage (--pet). */

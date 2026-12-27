@@ -1264,6 +1264,11 @@ def t_shop_trophies_parent(f):
     f.page.get_by_label('answer').fill(str(int(m[1]) * int(m[2])))
     f.page.get_by_role('button', name='Enter').click()
     f.wait_text("Max's progress")
+    file_input = f.page.get_by_label('Restore backup file')
+    file_input.focus()
+    f.check(file_input.evaluate('e => document.activeElement === e'), 'Restore backup is not keyboard focusable')
+    f.check(file_input.locator('xpath=..').evaluate("e => getComputedStyle(e).outlineStyle !== 'none'"), 'Restore backup focus ring is not visible')
+    with f.page.expect_file_chooser(timeout=3000): file_input.press('Enter')
     for s in ['Grade path', 'Trouble spots', 'Math skills', 'Word Wizard units', 'Science Lab units', 'Code Club units', 'Scratch Studio units', 'Spelling lists', 'Settings', 'Download backup']:
         f.check(s in f.text(), f'grown-ups page lacks "{s}"')
     f.check('Pick a grade in Settings' in f.page.locator('.grade-report').inner_text(), 'grade report without a grade does not ask for one')
